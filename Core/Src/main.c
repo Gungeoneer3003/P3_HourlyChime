@@ -18,6 +18,9 @@
 #include "keypad.h"
 #include "dfplayer.h"
 #include "pir.h"
+#include "rng.h"
+
+#define AVAILABLE_SONGS 2
 
 // Function Prototypes
 int main(void);
@@ -28,8 +31,12 @@ int main(void)
 	DFPlayer_init();
 	//gpio_init();
     PIR_init();
+	RNG_init();
 
-	DFPlayer_play(1);
+	uint32_t randNum = RNG_getNumber();
+	int choice = (randNum % AVAILABLE_SONGS) + 1;
+
+	DFPlayer_play(choice);
 
 	HAL_Delay(5000);
 
