@@ -19,6 +19,7 @@
 #include "dfplayer.h"
 #include "pir.h"
 #include "rng.h"
+#include "lcd.h"
 
 #define AVAILABLE_SONGS 2
 
@@ -32,14 +33,19 @@ int main(void)
 	//gpio_init();
     PIR_init();
 	RNG_init();
+	lcd_gpio_init();
+	LCD_init(true, false, true, true, true, false);
 
 	uint32_t randNum = RNG_getNumber();
 	int choice = (randNum % AVAILABLE_SONGS) + 1;
 
 	DFPlayer_play(choice);
 
+	LCD_clear();
+
 	HAL_Delay(5000);
 
+	LCD_print("Hi!", FIRST);
 
 	DFPlayer_stop();
 }
