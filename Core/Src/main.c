@@ -20,6 +20,7 @@
 #include "pir.h"
 #include "rng.h"
 #include "lcd.h"
+#include "rtc.h"
 
 #define AVAILABLE_SONGS 2
 
@@ -35,6 +36,8 @@ int main(void)
 	RNG_init();
 	lcd_gpio_init();
 	LCD_init(true, false, true, true, true, false);
+	RTC_init();
+
 
 	uint32_t randNum = RNG_getNumber();
 	int choice = (randNum % AVAILABLE_SONGS) + 1;
@@ -42,10 +45,11 @@ int main(void)
 	DFPlayer_play(choice);
 
 	LCD_clear();
+	LCD_print(RTC_getTime(), FIRST);
 
 	HAL_Delay(5000);
 
-	LCD_print("Hi!", FIRST);
+	LCD_print(RTC_getTime(), FIRST);
 
 	DFPlayer_stop();
 }
