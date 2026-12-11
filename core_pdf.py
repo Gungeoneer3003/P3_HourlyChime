@@ -9,9 +9,21 @@ main = core / "Src" / "main.c"
 files = [main, *sorted(p for p in core.rglob("*")
                        if p.is_file() and p != main)]
 
+# Render Markdown as Typst so headings, links, and images stay formatted
+introduction = subprocess.run(
+    ["pandoc", "--from=gfm", "--to=typst", "README.md"],
+    stdout=subprocess.PIPE,
+    encoding="utf-8",
+    check=True,
+).stdout
+
 document = [
     '#set page(paper: "a4", margin: 15mm, numbering: "1")',
-    '#set text(font: "Menlo", size: 8pt)',
+    introduction,
+    '#pagebreak()',
+    '#heading(level: 1)[Code]',
+    # Use the compact monospace layout only for the source listings
+    '#set text(font: "Consolas", size: 10pt)',
     '#set par(leading: 3pt)',
 ]
 
@@ -31,6 +43,6 @@ for index, path in enumerate(files):
 subprocess.run(
     ["typst", "compile", "--root", str(root), "-", "Core.pdf"],
     input="\n".join(document),
-    text=True,
+    encoding="utf-8",
     check=True,
 )
