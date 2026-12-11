@@ -488,7 +488,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "P2_wavegen.kicad_pro",
+    "filename": "P1_Lock.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -656,18 +656,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "P2_wavegen.kicad_sch",
-        "name": "P2_wavegen",
+        "filename": "P1_Lock.kicad_sch",
+        "name": "Root",
         "uuid": "5e2df9ca-03bb-49be-9c86-c051a8edf5f2"
       }
     ],
-    "used_designators": "DS1,U1-3,J1,R1,D1,RV1",
+    "used_designators": "LS1,DS1,U1-3,J1-2,R1,D1,RV1",
     "variants": []
   },
   "sheets": [
     [
       "5e2df9ca-03bb-49be-9c86-c051a8edf5f2",
-      "P2_wavegen"
+      "Root"
     ]
   ],
   "text_variables": {},
