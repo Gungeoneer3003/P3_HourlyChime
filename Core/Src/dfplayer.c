@@ -132,7 +132,7 @@ void DFPlayer_init(void) {
     sendCommand(0x09, 0x0002);
 
     // Set default volume
-    DFPlayer_setVolume(10);
+    DFPlayer_setVolume(15);
 
     return;
 }

@@ -149,3 +149,53 @@ char* RTC_getTime(void) {
 
     return timeString;
 }
+
+
+bool RTC_setDemoTime(void)
+{
+    // Preserve the current hour
+    uint32_t hour = RTC->TR & 0x003F0000;
+    (void)RTC->DR;
+
+    RTC->WPR = 0xCA;
+    RTC->WPR = 0x53;
+
+    RTC->ISR |= RTC_ISR_INIT;
+
+    // Reuse INITF waiting loop
+    // including timeout and failure cleanup
+    uint32_t start = DWT->CYCCNT;
+    while (!(RTC->ISR & RTC_ISR_INITF))
+    {
+
+        if ((uint32_t)(DWT->CYCCNT - start) >=
+            RTC_INIT_TIMEOUT_MS * CYCLES_PER_MS)
+        {
+            RTC->ISR &= ~RTC_ISR_INIT;
+            RTC->WPR = 0xFF;
+            return false;
+        }
+    }
+
+    // Preserve hours, set minutes and seconds
+    RTC->TR = hour | 0x00005955;
+
+    RTC->ISR &= ~RTC_ISR_INIT;
+
+    // Reuse INITF waiting loop
+    // including timeout and failure cleanup
+    start = DWT->CYCCNT;
+    while (!(RTC->ISR & RTC_ISR_RSF))
+    {
+        if ((uint32_t)(DWT->CYCCNT - start) >=
+            RTC_INIT_TIMEOUT_MS * CYCLES_PER_MS)
+        {
+            RTC->WPR = 0xFF;
+            return false;
+        }
+    }
+
+    RTC->WPR = 0xFF;
+
+    return true;
+}
